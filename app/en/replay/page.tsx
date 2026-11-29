@@ -23,20 +23,20 @@ export const metadata: Metadata = {
 
 export default function ReplayPageEn() {
   return (
-    <>
+    <main className="min-h-dvh bg-brand-dark text-white">
       <ReplayEarlyData />
       <Suspense
         fallback={
-          <div className="flex min-h-dvh flex-col items-center justify-center gap-3">
-            <div className="h-1 w-40 overflow-hidden rounded-full bg-ink-950/10">
-              <div className="wi-loading h-full w-1/3 rounded-full bg-ink-950/30" />
+          <div className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-brand-dark px-4 text-white">
+            <div className="h-1 w-40 overflow-hidden rounded-full bg-white/10">
+              <div className="wi-loading h-full w-1/3 rounded-full bg-primary-soft" />
             </div>
-            <div className="font-mono text-sm text-ink-950/60">{dict('en').loadingData}</div>
+            <div className="wi-tabular text-sm text-white/60">{dict('en').loadingData}</div>
           </div>
         }
       >
         <ReplayClient locale="en" />
       </Suspense>
-    </>
+    </main>
   );
 }

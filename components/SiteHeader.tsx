@@ -9,35 +9,38 @@ interface Props {
   ctaLabel: string;
 }
 
-/** 全站统一站头 — 品牌标识(问号方块 + 站名/副行) + 语言切换 + 主行动按钮
- *  英文品牌名(22 字符)与 CTA(▶ Watch Replay)在 390px 窄屏折行导致站头失衡:
- *  en 走紧凑档(品牌名 13px/CTA 11px/收窄内边距), 中文文案短维持原档; ≥sm 恢复统一原档 */
+/** 营销页共享站头: 白底内容浮于渐变 mesh, 英文窄屏沿用紧凑档。 */
 export default function SiteHeader({ locale, ctaHref, ctaLabel }: Props) {
   const t = dict(locale);
   const compact = locale === 'en';
   return (
-    <header className="flex items-center justify-between py-6">
+    <header className="flex items-center justify-between gap-3 py-5 sm:py-6">
       <Link
         href={lp(locale, '/')}
         prefetch={false}
-        className="flex min-w-0 items-center gap-2.5"
+        className="flex min-w-0 items-center gap-2.5 rounded-full"
         aria-label={t.siteName}
       >
         <span
           aria-hidden
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-ink-950 text-lg font-black text-white"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-xl font-light text-white shadow-sm"
         >
           ?
         </span>
         <span>
           <span
-            className={`block font-extrabold leading-tight min-[360px]:whitespace-nowrap ${
-              compact ? 'text-[13px] tracking-tight sm:text-base sm:tracking-normal' : 'text-base'
+            className={`block font-light leading-tight tracking-[-0.2px] min-[360px]:whitespace-nowrap ${
+              compact ? 'text-[13px] sm:text-xl' : 'text-lg sm:text-xl'
             }`}
           >
-            {t.siteName}
+            {compact ? (
+              <>
+                <span className="sm:hidden">WhatIf</span>
+                <span className="hidden sm:inline">{t.siteName}</span>
+              </>
+            ) : t.siteName}
           </span>
-          <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-ink-950/60">
+          <span className="mt-0.5 block text-[10px] font-normal uppercase leading-none tracking-[0.1px] text-ink-800/65">
             {t.brandSub}
           </span>
         </span>
@@ -47,9 +50,7 @@ export default function SiteHeader({ locale, ctaHref, ctaLabel }: Props) {
         <Link
           href={ctaHref}
           prefetch={false}
-          className={`whitespace-nowrap rounded-md border border-ink-950/10 bg-white py-1.5 font-semibold text-ink-950/60 transition hover:border-ink-950/30 hover:text-ink-950 ${
-            compact ? 'px-2 text-[11px] sm:px-4 sm:text-xs' : 'px-4 text-xs'
-          }`}
+          className={`wi-btn-primary ${compact ? 'px-3 text-[11px] sm:px-4 sm:text-sm' : 'text-xs sm:text-sm'}`}
         >
           {ctaLabel}
         </Link>

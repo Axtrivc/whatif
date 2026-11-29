@@ -83,12 +83,12 @@ export default function TickerTape() {
         // 红用 gain/profit 同色 #d42b3a(4.8:1 已达标, zh 涨位视觉不变)
         const tone = toneClsText(enNames ? 'en' : 'zh');
         return (
-          <span key={`${dup}-${it.key}`} className="group mx-5 inline-flex items-baseline gap-1.5 font-mono text-xs">
+          <span key={`${dup}-${it.key}`} className="group mx-5 inline-flex items-baseline gap-1.5 font-sans text-xs font-light">
             <span className="text-ink-950/60">
               {enNames ? STOCK_MAP[it.key]?.en ?? it.zh : it.zh}
             </span>
             <span className="text-ink-950/60">{it.sym}</span>
-            <span className="tabular-nums text-ink-950/80 transition-colors group-hover:text-gain">
+            <span className="wi-tabular text-ink-800 transition-colors group-hover:text-primary">
               {ccyPrefix(it.ccy) + it.price.toFixed(2)}
             </span>
             <span className={`tabular-nums ${up ? tone.up : tone.down}`}>
@@ -102,11 +102,11 @@ export default function TickerTape() {
 
   // 常驻外框(数据未到时占位同高): 避免 ~200-500ms 后走马灯撑开把下方控制条顶下去(CLS)
   return (
-    <div className="relative mt-3 flex items-stretch overflow-hidden rounded-lg border border-ink-950/10 bg-white">
+    <div className="relative mt-3 flex items-stretch overflow-hidden rounded-full border border-hairline bg-canvas/95 shadow-float">
       {/* 左端实时信号灯(行情屏语言); 陈旧态降级: 呼吸点转静态墨点, Live 改数据截至 */}
-      <div className="z-10 flex shrink-0 items-center gap-1.5 border-r border-ink-950/10 bg-white px-3" aria-hidden>
+      <div className="z-10 flex shrink-0 items-center gap-1.5 border-r border-hairline bg-canvas px-4" aria-hidden>
         <span className="wi-live-dot" style={stale ? { animation: 'none' } : undefined} />
-        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-ink-950/60">
+        <span className="font-sans text-[10px] font-normal uppercase tracking-[0.1px] text-ink-700">
           {stale ? t.dataAsOf(asOf) : 'Live'}
         </span>
       </div>

@@ -12,28 +12,55 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { GAIN } from './tokens';
 
-/** OG 排版常量 — Terminal Minimal(白底 + 点阵 + 角括号, 强调色仅 GAIN) */
+/** OG 排版常量 — Stripi-inspired 柔色 mesh + 圆角数据卡片。
+ *  标题理想字重为 300，但当前只注册 Noto 400；显式使用 400，避免 satori 字体匹配失败。 */
 export const OG_STYLE = {
-  pad: 84, // 四周留白(标题区 padding 与底部细线/站名的对齐基准)
-  dot: { grid: 24, r: 1.4, alpha: 0.055 }, // 蓝图点阵: 网格 24px, 半径 1.4px, 透明度
-  titleSize: 78, // 标题字号
-  titleWeight: 700,
-  rowSize: 33, // 数据行字号
-  brandSize: 27, // 底部站名字号
-  bracket: { size: 44, width: 4 }, // 对角 HUD 角括号: 边长与描边宽
+  pad: 48, // 卡片内部水平留白与底部站名的对齐基准
+  titleSize: 76,
+  titleWeight: 400,
+  rowSize: 30,
+  brandSize: 26,
+  cardRadius: 32,
 } as const;
 
-/** 点阵止点百分比: satori 把 px 单位的 radial-gradient 止点按元素整体尺寸归一化,
- *  1.4px 会被缩成亚像素 → 点阵消失(线上 /en/opengraph-image 即此问题, 字节级实测纯白)。
- *  改用相对 farthest-corner 半径(网格对角/2)的百分比: r=1.4px / (24/2·√2) ≈ 8%,
- *  渲染出的点径与 CSS 原设计一致(已用 PNG 解码采样验证 minGray=242) */
-const dotStopPct = Math.round((OG_STYLE.dot.r / ((OG_STYLE.dot.grid / 2) * Math.SQRT2)) * 100);
+/** OG 用色 — 品牌色与金融语义色分离，倍数仍沿用 GAIN。 */
+export const OG_COLOR = {
+  bg: '#f6f9fc',
+  canvas: '#ffffff',
+  soft: '#f6f9fc',
+  cream: '#f5e9d4',
+  ink: '#0d253d',
+  navy: '#1c1e54',
+  primary: '#533afd',
+  muted: '#64748d',
+  hairline: '#e3e8ee',
+  gain: GAIN,
+} as const;
 
-/** 点阵底纹 backgroundImage 值(由 OG_STYLE.dot 派生, 两站同源) */
-export const OG_DOT_BG = `radial-gradient(rgba(17,17,20,${OG_STYLE.dot.alpha}) ${dotStopPct}%, transparent ${dotStopPct}%)`;
+/** Satori 安全 mesh: 只用绝对定位椭圆色块，不依赖渐变、filter 或 backdrop-filter。 */
+export const OG_BLOBS = [
+  { left: '-150px', top: '-210px', width: '620px', height: '480px', backgroundColor: 'rgba(245,233,212,0.98)', borderRadius: '50%' },
+  { left: '190px', top: '-280px', width: '650px', height: '440px', backgroundColor: 'rgba(244,174,137,0.48)', borderRadius: '50%' },
+  { left: '490px', top: '-300px', width: '630px', height: '480px', backgroundColor: 'rgba(203,187,249,0.66)', borderRadius: '50%' },
+  { right: '-180px', top: '-160px', width: '610px', height: '520px', backgroundColor: 'rgba(83,58,253,0.30)', borderRadius: '50%' },
+  { right: '-220px', bottom: '-300px', width: '640px', height: '520px', backgroundColor: 'rgba(234,34,97,0.12)', borderRadius: '50%' },
+  { left: '-240px', bottom: '-340px', width: '580px', height: '500px', backgroundColor: 'rgba(83,58,253,0.10)', borderRadius: '50%' },
+] as const;
 
-/** OG 用色 — 引用设计令牌, 禁手写色值(DOM/canvas/海报同源) */
-export const OG_COLOR = { bg: '#ffffff', ink: '#111114', gain: GAIN } as const;
+/** 四张 OG 共用的主卡片；透明底色让边缘 mesh 轻微透出。 */
+export const OG_CARD_STYLE = {
+  position: 'absolute',
+  top: '36px',
+  left: '42px',
+  right: '42px',
+  bottom: '36px',
+  display: 'flex',
+  flexDirection: 'column',
+  padding: '40px 48px 30px',
+  backgroundColor: 'rgba(255,255,255,0.93)',
+  border: `1px solid ${OG_COLOR.hairline}`,
+  borderRadius: `${OG_STYLE.cardRadius}px`,
+} as const;
 
 /** 构建期读 public/data/{key}.json, 实算指定年份首日持有至今的倍数;
  *  文件缺失/找不到年份/非正价返回 null(数据行该项不渲染) */

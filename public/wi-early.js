@@ -5,11 +5,12 @@
 (function () {
   try {
     var k = new URLSearchParams(location.search).get('s') || 'msft';
-    k = k.replace(/[^a-zA-Z0-9_-]/g, '');
-    if (!k) return;
+    // 静态早取只保留默认标的的固定同源 URL, 请求目标不接受任何输入。
+    // 其他标的仍在 ReplayClient 挂载后按 STOCK_MAP 白名单正常加载。
+    if (k !== 'msft') return;
     var W = (window.__wiData = window.__wiData || {});
-    if (W[k]) return;
-    W[k] = fetch('/data/' + k + '.json')
+    if (W.msft) return;
+    W.msft = fetch('/data/msft.json')
       .then(
         function (r) {
           return r.ok ? r.json() : null;

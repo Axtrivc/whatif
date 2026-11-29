@@ -364,17 +364,30 @@ export default function ReplayExperience({
   }, [done]);
 
   // Esc 关闭结算卡: window 级监听(焦点 Tab 出卡也生效); 关卡前清掉在途的
-  // 900ms setDone(true) 终点定时器, 否则卡会在关闭后复活, 焦点回到播放键
+  // 900ms setDone(true) 终点定时器, 否则卡会在关闭后复活, 焦点回到播放键。
+  // reduced-motion 自动开卡仍不主动抢焦点; 但用户按 Tab 时若焦点还在背景,
+  // 先把首个/末个操作接入卡片, 再交给卡内既有循环, 避免 aria-modal 下焦点游离。
   useEffect(() => {
     if (!stats) return;
-    const onEsc = (e: KeyboardEvent) => {
+    const onModalKeys = (e: KeyboardEvent) => {
+      if (e.key === 'Tab') {
+        const card = finaleRef.current;
+        if (!card || card.contains(document.activeElement)) return;
+        const focusables = card.querySelectorAll<HTMLElement>(
+          'button, a[href], input, select, textarea'
+        );
+        e.preventDefault();
+        if (focusables.length === 0) card.focus();
+        else (e.shiftKey ? focusables[focusables.length - 1] : focusables[0]).focus();
+        return;
+      }
       if (e.key !== 'Escape') return;
       window.clearTimeout(finaleTimerRef.current);
       setDone(false);
       playBtnRef.current?.focus();
     };
-    window.addEventListener('keydown', onEsc);
-    return () => window.removeEventListener('keydown', onEsc);
+    window.addEventListener('keydown', onModalKeys);
+    return () => window.removeEventListener('keydown', onModalKeys);
   }, [stats]);
 
   // 结算卡关闭(Esc/重播/拖离终点)即中止在途视频导出: 进度/取消控件随卡消失,
@@ -615,15 +628,16 @@ export default function ReplayExperience({
   };
 
   return (
-    <div className="mx-auto w-full max-w-[1200px] px-4 py-5">
+    <div className="min-h-dvh w-full bg-brand-dark font-light text-white">
+      <div className="mx-auto w-full max-w-[1200px] px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 sm:px-6 sm:pt-7">
       {/* ════════ 顶部状态栏(HUD 分区): 桌面三栏 左(返回+本金)/中(大标题+梗)/右(战报区);
           移动端两行 — 首行[返回+本金 | 战报], 标题独占次行全宽, 不再被两侧挤压截断 ════════ */}
-      <header className="grid grid-cols-[1fr_auto] items-start gap-x-3 gap-y-2 border-b border-ink-950/10 pb-4 sm:grid-cols-[minmax(90px,auto)_1fr_minmax(150px,auto)] sm:gap-3">
-        <div className="flex min-w-0 flex-col gap-1.5 self-start pt-1 sm:col-start-1 sm:row-start-1 sm:row-span-2">
+      <header className="grid grid-cols-[1fr_auto] items-start gap-x-3 gap-y-4 border-b border-white/10 pb-5 sm:grid-cols-[minmax(90px,auto)_1fr_minmax(150px,auto)] sm:gap-4">
+        <div className="flex min-w-0 flex-col gap-2 self-start pt-1 sm:col-start-1 sm:row-start-1 sm:row-span-2">
           <Link
             href={homeHref}
             prefetch={false}
-            className="inline-flex items-center gap-1 text-xs text-ink-950/60 transition hover:text-ink-950"
+            className="inline-flex items-center gap-1 text-xs text-white/60 transition hover:text-white"
           >
             <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M10 3 5 8l5 5" strokeLinecap="round" strokeLinejoin="round" />
@@ -634,7 +648,7 @@ export default function ReplayExperience({
           <div className="self-start">
             <LangSwitch locale={locale} />
           </div>
-          <span className="font-mono text-xs font-semibold text-ink-950/60">
+          <span className="wi-tabular text-xs font-normal text-white/60">
             {monthly
               ? locale === 'zh'
                 ? `${amountLabel} + 每月 ${monthlyLabel}`
@@ -644,51 +658,51 @@ export default function ReplayExperience({
         </div>
 
         <div className="col-span-2 min-w-0 text-center sm:col-span-1 sm:col-start-2 sm:row-start-1">
-          <h1 className="line-clamp-2 text-balance text-xl font-black leading-snug tracking-tight sm:line-clamp-none sm:text-3xl">
+          <h1 className="line-clamp-2 text-balance text-xl font-light leading-snug tracking-[-0.26px] text-white sm:line-clamp-none sm:text-[32px] sm:leading-[1.1] sm:tracking-[-0.64px]">
             {locale === 'zh' ? (
               monthly ? (
                 <>
                   假如你在 {year}年 买入 {amountLabel}{' '}
-                  <span className="text-ink-950/60">{stock.zh}</span>
+                  <span className="text-white/60">{stock.zh}</span>
                   ，每月再投 {monthlyLabel}
                 </>
               ) : (
                 <>
                   假如你在 {year}年 买入 {amountLabel}{' '}
-                  <span className="text-ink-950/60">{stock.zh}</span>
+                  <span className="text-white/60">{stock.zh}</span>
                 </>
               )
             ) : monthly ? (
               <>
                 {amountLabel} of{' '}
-                <span className="text-ink-950/60">{stock.en}</span> in{' '}
+                <span className="text-white/60">{stock.en}</span> in{' '}
                 {year}, plus {monthlyLabel}/mo
               </>
             ) : (
               <>
                 If you bought {amountLabel} of{' '}
-                <span className="text-ink-950/60">{stock.en}</span> in{' '}
+                <span className="text-white/60">{stock.en}</span> in{' '}
                 {year}
               </>
             )}
           </h1>
-          <p className="mt-1 truncate text-sm font-semibold text-ink-950/60">
+          <p className="mt-1.5 truncate text-sm font-normal text-white/60">
             {meme || (monthly ? t.dcaSubtitle : t.holdForever)}
           </p>
         </div>
 
-        <div className="col-start-2 row-start-1 pt-0.5 text-right sm:col-start-3 sm:row-start-1">
-          <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-950/60">
+        <div className="col-start-2 row-start-1 rounded-xl border border-hairline bg-canvas px-3 py-3 text-right text-ink-950 shadow-card sm:col-start-3 sm:row-start-1 sm:px-4">
+          <div className="wi-tabular text-[10px] uppercase tracking-[0.2em] text-ink-950/60">
             {t.returnRate}
           </div>
           <div
             ref={pctRef}
-            className="text-[27px] font-black leading-none tracking-tight tabular-nums sm:text-5xl"
+            className="mt-1 text-[27px] font-light leading-none tracking-tight tabular-nums sm:text-4xl"
             style={{ color: UP }}
           >
             +0.00%
           </div>
-          <div className="mt-0.5 flex items-baseline justify-end gap-2 font-mono text-xs">
+          <div className="mt-1.5 flex flex-wrap items-baseline justify-end gap-x-2 gap-y-1 wi-tabular text-xs">
             <span ref={plRef} className="tabular-nums">
               {profit(0, locale, stock.ccy)}
             </span>
@@ -701,10 +715,10 @@ export default function ReplayExperience({
       </header>
 
       {/* ════════ 图表舞台(宽幅画布 + 四角 HUD 角括号) ════════ */}
-      <div className="wi-frame relative mt-1">
+      <div className="wi-frame relative mt-4 rounded-xl shadow-card">
         <div
           ref={boxRef}
-          className="relative aspect-[16/9] w-full overflow-hidden rounded-md border border-ink-950/10 bg-[#fbfbfc] sm:aspect-[2.2/1]"
+          className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-hairline bg-[#fbfbfc] sm:aspect-[2.2/1]"
         >
         <canvas
           ref={canvasRef}
@@ -726,7 +740,7 @@ export default function ReplayExperience({
             移动/平板画布(16/9 ≈ 200px)装不下整卡会裁掉按钮 → 小屏升级为全屏弹层,
             lg+(宽画布)回到画布内嵌; 卡身限高可滚, 兜底超矮视口(折叠屏外屏/横屏) */}
         {stats && (
-          <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white/70 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-sm lg:absolute lg:z-auto lg:p-4 lg:pb-4">
+          <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-brand-dark/75 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-sm lg:absolute lg:z-auto lg:p-4 lg:pb-4">
             {/* aria-modal: 主要形态是小屏 fixed 全屏遮罩(真模态); lg 画布内嵌形态一并声明,
                 读屏统一按模态对话框播报上下文切换, 避免两种形态播报不一致 */}
             <div
@@ -755,25 +769,25 @@ export default function ReplayExperience({
                   first.focus();
                 }
               }}
-              className="wi-pop max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-lg border border-ink-950/10 bg-white/95 p-5 text-center shadow-[0_24px_64px_-24px_rgba(17,17,20,0.35)] lg:max-h-none lg:overflow-visible lg:py-7 lg:px-5"
+              className="wi-pop max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-xl border border-hairline bg-canvas p-5 text-center text-ink-950 shadow-float lg:max-h-none lg:overflow-visible lg:px-5 lg:py-7"
             >
-              <div className="mx-auto inline-flex rounded-[4px] border border-ink-950/15 bg-ink-950/[0.03] px-4 py-1 font-mono text-[11px] uppercase tracking-[0.25em] text-ink-950/60">
+              <div className="mx-auto inline-flex rounded-full border border-hairline bg-canvas-soft px-4 py-1.5 wi-tabular text-[11px] uppercase tracking-[0.2em] text-ink-950/60">
                 {t.finalReturn}
               </div>
               <div
-                className={`mt-4 break-all font-mono font-black tabular-nums ${pctSize}`}
+                className={`mt-4 break-all wi-tabular font-light tabular-nums ${pctSize}`}
                 style={{ color: stats.returnPct >= 0 ? UP : DOWN }}
               >
                 <CountUp target={stats.returnPct} format={pct} reduced={reduced} />
               </div>
               <p className="mt-3 text-sm text-ink-950/60">
                 {t.finalAssets}{' '}
-                <span className="font-bold text-ink-950">
+                <span className="font-normal text-ink-950">
                   <CountUp target={stats.finalValue} format={(v) => money(v, locale, stock.ccy)} duration={1300} reduced={reduced} />
                 </span>
                 {locale === 'en' ? ' ' : ''}{pb}{stats.profit >= 0 ? t.profit : t.loss}{' '}
                 <span
-                  className="font-bold"
+                  className="font-normal"
                   style={{ color: stats.profit >= 0 ? UP_TEXT : DOWN_TEXT }}
                 >
                   {profit(stats.profit, locale, stock.ccy)}
@@ -787,12 +801,12 @@ export default function ReplayExperience({
                     <>
                       {' · '}
                       {locale === 'zh' ? '同期一次性' : 'Lump sum'}{' '}
-                      <span className="font-mono">{money(lumpFinal, locale, stock.ccy)}</span>
+                      <span className="wi-tabular">{money(lumpFinal, locale, stock.ccy)}</span>
                     </>
                   )}
                 </p>
               )}
-              <p className="mt-1 font-mono text-[11px] text-ink-950/60">
+              <p className="mt-1 wi-tabular text-[11px] text-ink-950/60">
                 {t.statsLine(
                   Number(stats.years.toFixed(1)),
                   Number((stats.cagr * 100).toFixed(1)),
@@ -809,12 +823,12 @@ export default function ReplayExperience({
                   onClick={shareImage}
                   disabled={shareBusy}
                   aria-label={shareBusy ? t.generating : posterMsg === 'fail' ? t.posterFail : t.genPoster}
-                  className={`wi-rise whitespace-nowrap rounded-md px-2 sm:px-1.5 py-2.5 text-[13px] font-semibold transition active:scale-95 disabled:opacity-50 ${
+                  className={`wi-rise whitespace-nowrap px-2 py-2.5 text-[13px] font-normal sm:px-1.5 ${
                     posterMsg === 'fail'
-                      ? 'border border-gain/50 bg-white text-gain'
+                      ? 'wi-btn-ghost border-gain/50 text-gain'
                       : posterMsg === 'ok'
-                        ? 'border border-dca/50 bg-white text-dca'
-                        : 'bg-ink-950 text-white hover:bg-ink-800'
+                        ? 'wi-btn-ghost border-dca/50 text-dca'
+                        : 'wi-btn-primary'
                   }`}
                 >
                   {shareBusy ? t.generating : posterMsg === 'ok' ? t.posterDone : posterMsg === 'fail' ? t.posterFailShort : t.genPoster}
@@ -824,7 +838,7 @@ export default function ReplayExperience({
                     type="button"
                     onClick={exportVideo}
                     aria-label={videoPct != null ? `${t.exporting(videoPct)} · ${t.cancelExport}` : videoFail ? t.posterFail : t.exportVideo}
-                    className="wi-rise whitespace-nowrap rounded-md border border-ink-950/15 bg-white px-2 sm:px-1.5 py-2.5 text-[13px] font-semibold text-ink-950/80 transition hover:border-ink-950/35 active:scale-95"
+                    className="wi-btn-ghost wi-rise whitespace-nowrap px-2 py-2.5 text-[13px] font-normal sm:px-1.5"
                     style={{ animationDelay: '60ms' }}
                   >
                     {videoPct != null ? `${videoPct}% · ${t.cancelExport}` : videoFail ? t.posterFailShort : t.exportVideo}
@@ -833,7 +847,7 @@ export default function ReplayExperience({
                 <button
                   type="button"
                   onClick={shareLink}
-                  className="wi-rise whitespace-nowrap rounded-md border border-ink-950/15 bg-white px-2 sm:px-1.5 py-2.5 text-[13px] font-semibold text-ink-950/80 transition hover:border-ink-950/35 active:scale-95"
+                  className="wi-btn-ghost wi-rise whitespace-nowrap px-2 py-2.5 text-[13px] font-normal sm:px-1.5"
                   style={{ animationDelay: '120ms' }}
                 >
                   {copied ? t.copied : t.copyLink}
@@ -841,7 +855,7 @@ export default function ReplayExperience({
                 <button
                   type="button"
                   onClick={restart}
-                  className="wi-rise whitespace-nowrap rounded-md border border-ink-950/15 bg-white px-2 sm:px-1.5 py-2.5 text-[13px] font-semibold text-ink-950/80 transition hover:border-ink-950/35 active:scale-95"
+                  className="wi-btn-ghost wi-rise whitespace-nowrap px-2 py-2.5 text-[13px] font-normal sm:px-1.5"
                   style={{ animationDelay: '180ms' }}
                 >
                   {t.replayAgain}
@@ -857,9 +871,9 @@ export default function ReplayExperience({
       <TickerTape />
 
       {/* ════════ 底部状态信息 ════════ */}
-      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-        <span className="text-ink-950/60">{t.simNote}</span>
-        <span ref={priceRef} className="font-mono text-ink-950/60 tabular-nums">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <span className="text-white/60">{t.simNote}</span>
+        <span ref={priceRef} className="wi-tabular text-white/60 tabular-nums">
           {(() => {
             const rc = rawClosesOf(series);
             return t.buyPriceNowPrice(
@@ -871,12 +885,12 @@ export default function ReplayExperience({
       </div>
 
       {/* ════════ 播放控制(时间轴控制台; 移动端收窄间距/隐重播键, 给进度条让出拖拽宽度) ════════ */}
-      <div className="mt-3 flex items-center gap-2 sm:gap-3">
+      <div className="mt-4 flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.06] p-2 shadow-card sm:gap-3 sm:p-3">
         <button
           ref={playBtnRef}
           type="button"
           onClick={() => (tRef.current >= 1 ? restart() : setPlaying((p) => !p))}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-ink-950/10 bg-white text-ink-950 transition hover:border-ink-950/40 active:scale-95"
+          className="wi-btn-primary h-10 w-10 px-0 py-0"
           aria-label={playing ? t.pause : t.play}
         >
           {tRef.current >= 1 || !playing ? (
@@ -913,11 +927,11 @@ export default function ReplayExperience({
             const step = (e.key === 'ArrowRight' ? 5 : -5) / duration;
             scrub(Math.min(1, Math.max(0, tRef.current + step)));
           }}
-          className="wi-range flex-1 cursor-pointer touch-manipulation"
+          className="wi-range min-w-0 flex-1 cursor-pointer touch-manipulation"
           aria-label={t.progressAria}
         />
         <div
-          className="flex shrink-0 overflow-hidden rounded-md border border-ink-950/15 bg-white"
+          className="wi-btn-on-dark shrink-0 gap-0 overflow-hidden p-0"
           role="group"
           aria-label={t.speedGroup}
         >
@@ -927,8 +941,8 @@ export default function ReplayExperience({
               type="button"
               onClick={() => setSpeed(s)}
               aria-pressed={speed === s}
-              className={`border-r border-ink-950/10 px-2 py-2.5 font-mono text-xs font-semibold transition last:border-r-0 sm:px-2.5 sm:py-1.5 ${
-                speed === s ? 'bg-ink-950 text-white' : 'text-ink-950/60 hover:text-ink-950/80'
+              className={`border-r border-white/10 px-2.5 py-2.5 wi-tabular text-xs font-normal transition last:border-r-0 sm:px-3 sm:py-2 ${
+                speed === s ? 'bg-primary text-white' : 'text-white/60 hover:bg-white/10 hover:text-white'
               }`}
             >
               {s}x
@@ -939,7 +953,7 @@ export default function ReplayExperience({
         <button
           type="button"
           onClick={restart}
-          className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-md border border-ink-950/10 bg-white text-ink-950 transition hover:border-ink-950/40 active:scale-95 sm:flex"
+          className="wi-btn-on-dark hidden h-10 w-10 px-0 py-0 sm:flex"
           aria-label={t.replayBtn}
         >
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -948,7 +962,8 @@ export default function ReplayExperience({
           </svg>
         </button>
       </div>
-      <p className="mt-2 hidden text-center text-[10px] text-ink-950/60 sm:block">{t.kbdHint}</p>
+      <p className="mt-3 hidden text-center text-[10px] text-white/50 sm:block">{t.kbdHint}</p>
+      </div>
     </div>
   );
 }

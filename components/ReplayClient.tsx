@@ -97,25 +97,27 @@ export default function ReplayClient({ locale = 'zh' }: { locale?: Locale }) {
   const homeHref = locale === 'en' ? '/en/' : '/';
   if (!stock || error) {
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center gap-4">
-        <p className="text-ink-950/60">{error === 'load' ? t.loadFailed : t.unknownStock}</p>
-        <div className="flex items-center gap-2">
-          {error === 'load' && (
-            <button
-              type="button"
-              onClick={() => setAttempt((a) => a + 1)}
-              className="rounded-md bg-ink-950 px-5 py-2 text-sm font-semibold text-white transition hover:bg-ink-800 active:scale-95"
+      <div className="flex min-h-dvh flex-col items-center justify-center bg-brand-dark px-4 py-12 text-white">
+        <div className="flex w-full max-w-md flex-col items-center gap-5 rounded-xl border border-white/10 bg-white/[0.06] p-8 text-center shadow-float">
+          <p className="text-sm text-white/70">{error === 'load' ? t.loadFailed : t.unknownStock}</p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            {error === 'load' && (
+              <button
+                type="button"
+                onClick={() => setAttempt((a) => a + 1)}
+                className="wi-btn-primary px-5"
+              >
+                {t.retry}
+              </button>
+            )}
+            <Link
+              href={homeHref}
+              prefetch={false}
+              className="wi-btn-on-dark px-5"
             >
-              {t.retry}
-            </button>
-          )}
-          <Link
-            href={homeHref}
-            prefetch={false}
-            className="rounded-md border border-ink-950/15 bg-white px-5 py-2 text-sm text-ink-950/70 transition hover:border-ink-950/40 hover:text-ink-950"
-          >
-            {t.backHome}
-          </Link>
+              {t.backHome}
+            </Link>
+          </div>
         </div>
       </div>
     );
@@ -125,34 +127,36 @@ export default function ReplayClient({ locale = 'zh' }: { locale?: Locale }) {
     // 骨架屏与真实布局同构: header(同款 grid 三列灰条, 左列含语言切换位) +
     // wi-frame 舞台 + 控制条高度占位 — 数据到达时 header 不再凭空出现把舞台推下
     return (
-      <div className="mx-auto w-full max-w-[1200px] px-4 py-5">
-        <header className="grid grid-cols-[1fr_auto] items-start gap-x-3 gap-y-2 border-b border-ink-950/10 pb-4 sm:grid-cols-[minmax(90px,auto)_1fr_minmax(150px,auto)] sm:gap-3">
-          <div className="flex min-w-0 flex-col gap-1.5 self-start pt-1 sm:col-start-1 sm:row-start-1 sm:row-span-2">
-            <div className="h-4 w-14 bg-ink-950/10" />
-            <div className="h-7 w-16 bg-ink-950/10" />
-            <div className="h-4 w-20 bg-ink-950/10" />
+      <div className="min-h-dvh w-full bg-brand-dark font-light text-white">
+        <div className="mx-auto w-full max-w-[1200px] px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 sm:px-6 sm:pt-7">
+        <header className="grid grid-cols-[1fr_auto] items-start gap-x-3 gap-y-4 border-b border-white/10 pb-5 sm:grid-cols-[minmax(90px,auto)_1fr_minmax(150px,auto)] sm:gap-4">
+          <div className="flex min-w-0 flex-col gap-2 self-start pt-1 sm:col-start-1 sm:row-start-1 sm:row-span-2">
+            <div className="h-4 w-14 rounded-sm bg-white/10" />
+            <div className="h-7 w-16 rounded-md bg-white/10" />
+            <div className="h-4 w-20 rounded-sm bg-white/10" />
           </div>
           <div className="col-span-2 min-w-0 text-center sm:col-span-1 sm:col-start-2 sm:row-start-1">
-            <div className="mx-auto h-7 w-3/4 bg-ink-950/10 sm:h-9" />
-            <div className="mx-auto mt-1.5 h-4 w-1/2 bg-ink-950/10" />
+            <div className="mx-auto h-7 w-3/4 rounded-md bg-white/10 sm:h-9" />
+            <div className="mx-auto mt-2 h-4 w-1/2 rounded-sm bg-white/10" />
           </div>
-          <div className="col-start-2 row-start-1 pt-0.5 sm:col-start-3 sm:row-start-1">
-            <div className="ml-auto h-2.5 w-16 bg-ink-950/10" />
-            <div className="ml-auto mt-1.5 h-7 w-24 bg-ink-950/10 sm:h-12" />
-            <div className="ml-auto mt-1.5 h-3.5 w-28 bg-ink-950/10" />
+          <div className="col-start-2 row-start-1 w-[148px] rounded-xl border border-hairline bg-canvas p-3 shadow-card sm:col-start-3 sm:row-start-1 sm:w-[168px] sm:p-4">
+            <div className="ml-auto h-2.5 w-16 rounded-sm bg-ink-950/10" />
+            <div className="ml-auto mt-2 h-7 w-24 rounded-md bg-ink-950/10 sm:h-9" />
+            <div className="ml-auto mt-2 h-3.5 w-28 rounded-sm bg-ink-950/10" />
           </div>
         </header>
-        <div className="wi-frame relative mt-1">
-          <div className="flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-md border border-ink-950/10 bg-[#fbfbfc] sm:aspect-[2.2/1]">
+        <div className="wi-frame relative mt-4 rounded-xl shadow-card">
+          <div className="flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-xl border border-hairline bg-[#fbfbfc] sm:aspect-[2.2/1]">
             <div className="flex flex-col items-center gap-3">
               <div className="h-1 w-40 overflow-hidden rounded-full bg-ink-950/10">
-                <div className="wi-loading h-full w-1/3 rounded-full bg-ink-950/30" />
+                <div className="wi-loading h-full w-1/3 rounded-full bg-primary/50" />
               </div>
-              <div className="font-mono text-sm text-ink-950/60">{t.loadingData}</div>
+              <div className="wi-tabular text-sm text-ink-950/60">{t.loadingData}</div>
             </div>
           </div>
         </div>
-        <div className="mt-3 h-9 w-full bg-ink-950/10" />
+        <div className="mt-4 h-14 w-full rounded-xl border border-white/10 bg-white/[0.06] shadow-card sm:h-16" />
+        </div>
       </div>
     );
   }

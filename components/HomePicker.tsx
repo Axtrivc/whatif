@@ -188,7 +188,7 @@ export default function HomePicker({ stocks, ranges, locale }: Props) {
   if (!stock) {
     return (
       <div className="mt-10 rounded-lg border border-ink-950/10 bg-white p-6 text-center text-sm text-ink-950/60">
-        {t.dataMissing} <code className="font-mono text-ink-950/80">npm run fetch-data</code>
+        {t.dataMissing} <code className="wi-tabular text-ink-950/80">npm run fetch-data</code>
       </div>
     );
   }
@@ -197,8 +197,11 @@ export default function HomePicker({ stocks, ranges, locale }: Props) {
   const yearP = (year - ranges[key].first) / Math.max(1, ranges[key].last - ranges[key].first);
 
   return (
-    <section className="mt-12 border-y border-ink-950/10 py-8">
-      <div className="wi-eyebrow">{t.pickStock}</div>
+    <section id="configure" className="wi-card scroll-mt-6 p-5 sm:p-8">
+      <div className="mb-7">
+        <div className="wi-eyebrow">WhatIf / Replay setup</div>
+        <h2 className="mt-2 text-[32px] font-light leading-[1.1] tracking-[-0.64px]">{t.pickStock}</h2>
+      </div>
       {/* 市场分组: 组内 2/3/4/6 列自适应(中英同档) — sm 档 4 列起每 cell ≥118px,
           5 字中文名(如「超威半导体」)在 640-700px 不再截断; 长英文名 truncate + title 兜底 */}
       {groups.map((g) => (
@@ -213,10 +216,10 @@ export default function HomePicker({ stocks, ranges, locale }: Props) {
                 onMouseEnter={() => warm(s.key)}
                 onFocus={() => warm(s.key)}
                 aria-pressed={s.key === key}
-                className={`rounded-md border px-1.5 py-2.5 text-center transition active:scale-95 sm:px-2 ${
+                className={`min-h-12 rounded-full border px-3 py-2.5 text-center transition active:scale-[0.98] sm:px-3 ${
                   s.key === key
-                    ? 'border-ink-950 bg-ink-950 font-semibold text-white'
-                    : 'border-ink-950/15 bg-white text-ink-950/60 hover:border-ink-950/40 hover:text-ink-950'
+                    ? 'border-primary bg-primary font-normal text-white shadow-sm'
+                    : 'border-hairline bg-canvas font-light text-ink-800 hover:border-primary/40 hover:bg-primary/5 hover:text-primary'
                 }`}
               >
                 {/* 英文名最长 18 字符(Berkshire Hathaway), 用 12px + truncate 兜底 */}
@@ -226,13 +229,13 @@ export default function HomePicker({ stocks, ranges, locale }: Props) {
                 >
                   {locale === 'zh' ? s.zh : s.en}
                 </div>
-                <div className="mt-1 font-mono text-[9px] uppercase opacity-60">{s.symbol}</div>
+                <div className="mt-1 wi-tabular text-[9px] uppercase opacity-60">{s.symbol}</div>
               </button>
             ))}
           </div>
         </div>
       ))}
-      <p className="mt-2 text-[11px] text-gain">
+      <p className="mt-3 text-[13px] font-light text-primary">
         {locale === 'zh' ? stock.tagline : TAGLINE_EN[stock.key] ?? stock.en}
       </p>
       <div className="wi-eyebrow mt-8">{t.pickYear}</div>
@@ -252,26 +255,26 @@ export default function HomePicker({ stocks, ranges, locale }: Props) {
           />
           <div
             aria-hidden
-            className="mt-0.5 flex justify-between font-mono text-[9px] leading-3 tabular-nums text-ink-950/60"
+            className="mt-0.5 flex justify-between wi-tabular text-[9px] leading-3 tabular-nums text-ink-950/60"
           >
             <span>{ranges[key].first}</span>
             <span>{ranges[key].last}</span>
           </div>
         </div>
-        <span className="w-20 shrink-0 rounded-md border border-ink-950/15 bg-white px-3 py-1 text-center font-mono text-lg font-semibold tabular-nums">
+        <span className="wi-tabular w-24 shrink-0 rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-center text-xl font-light text-primary">
           {year}
         </span>
       </div>
 
       <div className="wi-eyebrow mt-8 flex items-center gap-2">
         {t.pickAmount}
-        <span className="rounded border border-ink-950/15 px-1 py-px text-[9px] tracking-widest text-ink-950/60">
+        <span className="rounded-full bg-primary-subdued/45 px-2 py-1 text-[10px] font-normal text-primary-deep">
           {stock.ccy ?? 'USD'}
         </span>
       </div>
       {/* 模式切换: 一次性买入 ↔ 每月定投 */}
       <div
-        className="mt-3 inline-flex overflow-hidden rounded-md border border-ink-950/15 bg-white"
+        className="mt-3 inline-flex rounded-full border border-hairline bg-canvas-soft p-1"
         role="group"
         aria-label={locale === 'zh' ? '投入方式' : 'Investment mode'}
       >
@@ -279,8 +282,8 @@ export default function HomePicker({ stocks, ranges, locale }: Props) {
           type="button"
           onClick={() => setDca(false)}
           aria-pressed={!dca}
-          className={`border-r border-ink-950/10 px-4 py-2.5 text-xs font-bold transition sm:py-1.5 ${
-            !dca ? 'bg-ink-950 text-white' : 'text-ink-950/60 hover:text-ink-950/80'
+          className={`min-h-10 rounded-full px-5 py-2 text-xs font-normal transition ${
+            !dca ? 'bg-primary text-white shadow-sm' : 'text-ink-700 hover:text-primary'
           }`}
         >
           {t.pickModeLump}
@@ -289,8 +292,8 @@ export default function HomePicker({ stocks, ranges, locale }: Props) {
           type="button"
           onClick={() => setDca(true)}
           aria-pressed={dca}
-          className={`px-4 py-2.5 text-xs font-bold transition sm:py-1.5 ${
-            dca ? 'bg-dca/20 text-dca' : 'text-ink-950/60 hover:text-ink-950/80'
+          className={`min-h-10 rounded-full px-5 py-2 text-xs font-normal transition ${
+            dca ? 'bg-dca text-white shadow-sm' : 'text-ink-700 hover:text-loss-strong'
           }`}
         >
           {t.pickModeDca}
@@ -305,10 +308,10 @@ export default function HomePicker({ stocks, ranges, locale }: Props) {
               setAmount(a);
               setCustom('');
             }}
-            className={`rounded-md border px-4 py-2 font-mono text-sm transition active:scale-95 ${
+            className={`wi-tabular min-h-10 rounded-full border px-4 py-2 text-sm font-light transition active:scale-[0.98] ${
               !custom && amount === a
-                ? 'border-ink-950 bg-ink-950 font-semibold text-white'
-                : 'border-ink-950/15 bg-white text-ink-950/60 hover:border-ink-950/40 hover:text-ink-950'
+                ? 'border-primary bg-primary font-normal text-white'
+                : 'border-hairline bg-canvas text-ink-800 hover:border-primary/40 hover:text-primary'
             }`}
           >
             {t.amountLabel(a)}
@@ -324,10 +327,10 @@ export default function HomePicker({ stocks, ranges, locale }: Props) {
           aria-label={t.customAmountAria}
           aria-invalid={amountInvalid}
           aria-describedby={amountInvalid ? `${amountHintId} ${amountErrId}` : amountHintId}
-          className={`w-40 rounded-md border bg-white py-2 pl-4 pr-3 font-mono text-base text-ink-950 placeholder:text-ink-950/25 focus:outline-none sm:w-36 sm:text-sm ${
+          className={`wi-input wi-tabular w-40 text-base sm:w-36 sm:text-sm ${
             amountInvalid
-              ? 'border-gain focus:border-gain'
-              : 'border-ink-950/10 focus:border-ink-950/50'
+              ? 'border-ruby focus:border-ruby focus:ring-ruby/10'
+              : ''
           }`}
         />
       </div>
@@ -337,7 +340,7 @@ export default function HomePicker({ stocks, ranges, locale }: Props) {
         {t.amountFormatHint} · {t.amountMinHint}
       </p>
       {amountInvalid && (
-        <p id={amountErrId} role="alert" className="mt-1 text-[11px] font-medium text-gain">
+        <p id={amountErrId} role="alert" className="mt-1 text-[11px] font-normal text-ruby">
           {t.amountInvalidHint}
         </p>
       )}
@@ -347,7 +350,7 @@ export default function HomePicker({ stocks, ranges, locale }: Props) {
         <div className="mt-4">
           <div className="text-[11px] font-semibold text-ink-950/60">
             {t.pickMonthly}{' '}
-            <span className="font-mono text-[10px] text-ink-950/60">({stock.ccy ?? 'USD'})</span>
+            <span className="wi-tabular text-[10px] text-ink-950/60">({stock.ccy ?? 'USD'})</span>
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             {MONTHLY_PRESETS.map((m) => (
@@ -358,10 +361,10 @@ export default function HomePicker({ stocks, ranges, locale }: Props) {
                   setMonthly(m);
                   setCustomMonthly('');
                 }}
-                className={`rounded-md border px-3.5 py-2 font-mono text-xs transition active:scale-95 sm:py-1.5 ${
+                className={`wi-tabular min-h-10 rounded-full border px-4 py-2 text-xs font-light transition active:scale-[0.98] ${
                   !customMonthly && monthly === m
-                    ? 'border-dca bg-dca font-semibold text-ink-950'
-                    : 'border-ink-950/15 bg-white text-ink-950/60 hover:border-dca/50 hover:text-dca'
+                    ? 'border-dca bg-dca font-normal text-white'
+                    : 'border-hairline bg-canvas text-ink-800 hover:border-dca/50 hover:text-loss-strong'
                 }`}
               >
                 {t.amountLabel(m)}
@@ -377,15 +380,15 @@ export default function HomePicker({ stocks, ranges, locale }: Props) {
               aria-label={t.pickMonthly}
               aria-invalid={monthlyInvalid}
               aria-describedby={monthlyInvalid ? monthlyErrId : undefined}
-              className={`w-40 rounded-md border bg-white py-1.5 pl-3.5 pr-3 font-mono text-base text-ink-950 placeholder:text-ink-950/25 focus:outline-none sm:w-32 sm:text-xs ${
+              className={`wi-input wi-tabular w-40 text-base sm:w-32 sm:text-xs ${
                 monthlyInvalid
-                  ? 'border-gain focus:border-gain'
-                  : 'border-ink-950/10 focus:border-ink-950/50'
+                  ? 'border-ruby focus:border-ruby focus:ring-ruby/10'
+                  : ''
               }`}
             />
           </div>
           {monthlyInvalid && (
-            <p id={monthlyErrId} role="alert" className="mt-1 text-[11px] font-medium text-gain">
+            <p id={monthlyErrId} role="alert" className="mt-1 text-[11px] font-normal text-ruby">
               {t.amountInvalidHint}
             </p>
           )}
@@ -395,7 +398,7 @@ export default function HomePicker({ stocks, ranges, locale }: Props) {
       <button
         type="button"
         onClick={play}
-        className="mt-8 w-full rounded-lg bg-ink-950 py-3.5 text-base font-semibold tracking-wide text-white transition hover:bg-ink-800 active:scale-[0.99]"
+        className="wi-btn-primary mt-8 w-full py-3.5 text-base"
       >
         {t.startReplay}
       </button>

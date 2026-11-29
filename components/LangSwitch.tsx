@@ -26,8 +26,8 @@ export default function LangSwitch({ locale }: { locale: Locale }) {
       prefetch={false}
       lang={target === 'en' ? 'en' : 'zh-CN'}
       aria-label={target === 'en' ? 'Switch to English' : '切换到中文'}
-      className={`rounded-md border border-ink-950/10 bg-white py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-ink-950/60 transition hover:border-ink-950/30 hover:text-ink-950 ${
-        locale === 'en' ? 'px-2 sm:px-3' : 'px-3'
+      className={`inline-flex min-h-10 items-center justify-center rounded-full border border-hairline bg-canvas/85 py-1.5 font-sans text-[11px] font-normal uppercase text-ink-800 shadow-sm transition hover:border-primary/40 hover:text-primary ${
+        locale === 'en' ? 'px-2.5 sm:px-3.5' : 'px-3.5'
       }`}
     >
       {target === 'en' ? 'EN' : '中'}

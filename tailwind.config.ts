@@ -5,22 +5,47 @@ export default {
   theme: {
     extend: {
       colors: {
-        // 浅色基底: ink 通道现在是"墨"(用于文字/深色按钮/描边), 背景为白
+        primary: '#533afd',
+        'primary-deep': '#4434d4',
+        'primary-press': '#2e2b8c',
+        'primary-soft': '#665efd',
+        'primary-subdued': '#b9b9f9',
+        'brand-dark': '#1c1e54',
         ink: {
-          950: '#111114', // 最深文字
-          900: '#1d1d21', // 次级文字/深底卡片(深色按钮面)
-          800: '#2a2a2f',
-          700: '#3a3a41',
+          950: '#0d253d',
+          900: '#1c1e54',
+          800: '#273951',
+          700: '#64748d',
+          600: '#61718a',
         },
-        // 极简白底 + 双色语义: 红=涨/强调, 青绿=跌/定投; 加深一档保证白底对比度
-        up: '#111114',
-        gain: '#d42b3a', // 涨/盈利/关键词点缀(暖红, 白底可读)
+        canvas: '#ffffff',
+        'canvas-soft': '#f6f9fc',
+        'canvas-cream': '#f5e9d4',
+        hairline: '#e3e8ee',
+        'hairline-input': '#a8c3de',
+        'on-primary': '#ffffff',
+        ruby: '#ea2261',
+        magenta: '#f96bee',
+        lemon: '#9b6829',
+        'shadow-blue': '#003770',
+        // 金融语义与品牌色分离: 中文红涨绿跌, 英文绿涨红跌
+        up: '#0d253d',
+        gain: '#d42b3a',
         profit: '#d42b3a',
-        loss: '#0e9f76', // 跌(语义青绿, 白底可读)
-        'loss-strong': '#0b7a5c', // 跌-文本安全档(loss 同色相加深一档, 白底 ≈5.3:1 AA; 小字文本用)
-        dca: '#0e9f76', // 定投模式标签(青绿)
+        loss: '#0e9f76',
+        'loss-strong': '#0b7a5c',
+        dca: '#0e9f76',
       },
       fontFamily: {
+        sans: [
+          'var(--font-inter)',
+          'SF Pro Display',
+          'PingFang SC',
+          'Microsoft YaHei',
+          'system-ui',
+          '-apple-system',
+          'sans-serif',
+        ],
         mono: [
           'ui-monospace',
           'SFMono-Regular',
@@ -28,6 +53,17 @@ export default {
           'Liberation Mono',
           'monospace',
         ],
+      },
+      borderRadius: {
+        xs: '4px',
+        sm: '6px',
+        md: '8px',
+        lg: '12px',
+        xl: '16px',
+      },
+      boxShadow: {
+        card: '0 1px 3px rgba(0,55,112,0.08)',
+        float: '0 8px 24px rgba(0,55,112,0.08), 0 2px 6px rgba(0,55,112,0.04)',
       },
     },
   },

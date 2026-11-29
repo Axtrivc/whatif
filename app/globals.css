@@ -4,137 +4,202 @@
 
 :root {
   color-scheme: light;
+  --primary: #533afd;
+  --primary-deep: #4434d4;
+  --primary-press: #2e2b8c;
+  --ink: #0d253d;
+  --hairline: #e3e8ee;
 }
 
-/* 键盘可达性: 统一 focus 可见样式(墨色 hairline) */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-feature-settings: 'ss01';
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input {
+  font: inherit;
+}
+
 :focus-visible {
-  outline: 1.5px solid rgba(17, 17, 20, 0.55);
-  outline-offset: 2px;
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
 }
 
 ::selection {
-  background: rgba(212, 43, 58, 0.15);
+  background: rgba(185, 185, 249, 0.65);
+  color: #0d253d;
 }
 
-/* ══════════════════════════════════════════════════
-   Terminal Minimal — 精密仪器视觉系统
-   科技感来自结构细节(点阵/角括号/等宽读数), 不来自特效
-   ══════════════════════════════════════════════════ */
+/* Stripi-inspired financial infrastructure — atmospheric marketing surfaces,
+   precise tabular data, restrained product chrome. */
 
-/* ── 蓝图点阵背景(全页底纹, 极淡工程坐标纸) ── */
+/* 全页兼容入口: 旧蓝图点阵已退役, 保留类名避免布局耦合。 */
 .wi-blueprint {
-  background-image: radial-gradient(
-    circle at 1px 1px,
-    rgba(17, 17, 20, 0.05) 1px,
-    transparent 0
-  );
-  background-size: 22px 22px;
+  background-color: #ffffff;
+  background-image: none;
 }
 
-/* ── HUD 小节标签: 等宽 + 全大写 + 宽字距 ──
-      eyebrow 承载小节标题, 透明度不得低于 /60(白底 ≈4.9:1 达 AA) */
-.wi-eyebrow {
-  @apply font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-ink-950/60;
+/* 有机渐变 mesh: 多层径向色团形成非线性 wash, 末端回到白底。 */
+.wi-mesh {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #f6f9fc;
+  background-image:
+    radial-gradient(ellipse 55% 85% at 2% 12%, rgba(245, 233, 212, 0.98) 0%, rgba(245, 233, 212, 0) 72%),
+    radial-gradient(ellipse 42% 72% at 27% 0%, rgba(244, 174, 137, 0.68) 0%, rgba(244, 174, 137, 0) 74%),
+    radial-gradient(ellipse 48% 86% at 52% 4%, rgba(203, 187, 249, 0.82) 0%, rgba(203, 187, 249, 0) 76%),
+    radial-gradient(ellipse 52% 88% at 78% 2%, rgba(83, 58, 253, 0.52) 0%, rgba(83, 58, 253, 0) 76%),
+    radial-gradient(ellipse 42% 82% at 104% 14%, rgba(234, 34, 97, 0.42) 0%, rgba(234, 34, 97, 0) 74%),
+    linear-gradient(112deg, #f5e9d4 0%, #f2c4ad 24%, #d6c9f5 48%, #9c8cf4 72%, #efa0c3 100%);
 }
-
-/* ── 舞台四角 HUD 角括号(对角一对, 指针不拦截; 外层 relative 容器承载,
-      内层 overflow-hidden 才不会被裁掉) ── */
-.wi-frame::before,
-.wi-frame::after {
+.wi-mesh::before {
   content: '';
   position: absolute;
-  z-index: 20;
-  width: 16px;
-  height: 16px;
-  border: 0 solid rgba(17, 17, 20, 0.4);
+  inset: 0;
+  z-index: -1;
   pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.08) 58%, #ffffff 100%);
 }
-.wi-frame::before {
-  top: -1px;
-  left: -1px;
-  border-top-width: 1.5px;
-  border-left-width: 1.5px;
-}
-.wi-frame::after {
-  bottom: -1px;
-  right: -1px;
-  border-bottom-width: 1.5px;
-  border-right-width: 1.5px;
+.wi-mesh > * {
+  position: relative;
+  z-index: 1;
 }
 
-/* ── 时间轴滑杆: 细轨 + 高出轨道的方形游标(playhead 语言);
-      --p (0..1) 驱动已播放段填充, 由组件每帧同步 ── */
+@layer components {
+  .wi-eyebrow {
+    @apply font-sans text-[10px] font-normal uppercase leading-[1.15] tracking-[0.1px] text-primary-deep;
+  }
+}
+
+/* 共享按钮: 紧凑胶囊几何, 桌面 40px / 粗指针 44px 命中区。
+   components 层让调用方工具类(如 hidden / p-0 / px-0)可正常覆盖。 */
+@layer components {
+  .wi-btn,
+  .wi-btn-primary,
+  .wi-btn-secondary,
+  .wi-btn-ghost,
+  .wi-btn-dark,
+  .wi-btn-on-dark {
+    @apply inline-flex min-h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm font-normal leading-none transition duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .wi-btn-primary {
+    @apply bg-primary text-on-primary shadow-sm hover:-translate-y-px hover:bg-primary-deep active:translate-y-0 active:bg-primary-press;
+  }
+  .wi-btn-secondary {
+    @apply border border-primary bg-canvas text-primary hover:bg-primary/5 active:bg-primary/10;
+  }
+  .wi-btn-ghost {
+    @apply border border-hairline bg-canvas text-ink-800 hover:border-primary/40 hover:text-primary active:bg-canvas-soft;
+  }
+  .wi-btn-dark {
+    @apply bg-brand-dark text-on-primary hover:bg-primary-press;
+  }
+  .wi-btn-on-dark {
+    @apply border border-white/15 bg-white/10 text-white hover:border-white/30 hover:bg-white/15;
+  }
+}
+
+@layer components {
+  .wi-card {
+    @apply rounded-lg border border-hairline bg-canvas shadow-card;
+  }
+  .wi-card-soft {
+    @apply rounded-lg border border-hairline bg-canvas-soft;
+  }
+  .wi-input {
+    @apply min-h-10 rounded-sm border border-hairline-input bg-canvas px-3 py-2 text-[15px] font-light text-ink-950 placeholder:text-ink-700/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/10;
+  }
+  .wi-tabular {
+    font-feature-settings: 'tnum';
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* 角括号 HUD 已退役, 保留容器类兼容。 */
+.wi-frame::before,
+.wi-frame::after {
+  content: none;
+}
+
+/* 时间轴: 主色进度 + 圆形游标, --p 仍由组件状态和每帧播放驱动。 */
 input[type='range'].wi-range {
   --p: 0;
   -webkit-appearance: none;
   appearance: none;
   outline: none;
-  height: 14px;
+  height: 22px;
+  background: transparent;
+  border-radius: 9999px;
+}
+input[type='range'].wi-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
   background: linear-gradient(
     to right,
-    rgba(17, 17, 20, 0.65) calc(var(--p) * 100%),
-    rgba(17, 17, 20, 0.12) calc(var(--p) * 100%)
+    var(--primary) calc(var(--p) * 100%),
+    var(--hairline) calc(var(--p) * 100%)
   );
-  border-radius: 2px;
 }
 input[type='range'].wi-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 9px;
+  width: 18px;
   height: 18px;
-  margin-top: 0;
-  border-radius: 2px;
-  border: none;
-  background: #111114;
+  margin-top: -6px;
+  border: 4px solid var(--primary);
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0,55,112,0.16);
   cursor: ew-resize;
 }
-input[type='range'].wi-range::-moz-range-thumb {
-  width: 9px;
-  height: 18px;
+input[type='range'].wi-range::-moz-range-track {
+  height: 6px;
   border: none;
-  border-radius: 2px;
-  background: #111114;
-  cursor: ew-resize;
+  border-radius: 9999px;
+  background: var(--hairline);
 }
 input[type='range'].wi-range::-moz-range-progress {
-  height: 100%;
-  border-radius: 2px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--primary);
+}
+input[type='range'].wi-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 4px solid var(--primary);
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0,55,112,0.16);
+  cursor: ew-resize;
 }
 
-/* ── 骨架屏脉冲条(载入态, 往复滑动) ── */
 @keyframes wi-loading {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(350%);
-  }
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
 }
 .wi-loading {
   animation: wi-loading 1.1s ease-in-out infinite;
 }
 
-/* ── LIVE 信号灯(走马灯左端, 呼吸脉冲) ── */
 @keyframes wi-pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.4;
-    transform: scale(0.72);
-  }
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.72); }
 }
 .wi-live-dot {
   width: 6px;
   height: 6px;
   border-radius: 9999px;
-  background: #d42b3a;
+  background: #ea2261;
   animation: wi-pulse 1.6s ease-in-out infinite;
 }
 
-/* 进度条(range): 无 .wi-range 类的裸滑杆兜底 → 墨色圆点 thumb */
 input[type='range'] {
   -webkit-appearance: none;
   appearance: none;
@@ -143,59 +208,40 @@ input[type='range'] {
 input[type='range']:not(.wi-range)::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   border-radius: 9999px;
-  background: #111114;
+  background: var(--primary);
   cursor: pointer;
 }
 input[type='range']:not(.wi-range)::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   border: none;
   border-radius: 9999px;
-  background: #111114;
+  background: var(--primary);
   cursor: pointer;
 }
 
-/* 终局战报卡: 淡入上移(无弹簧过冲, 极简) */
 @keyframes wi-pop {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
 }
 .wi-pop {
   animation: wi-pop 0.35s ease-out both;
 }
 
-/* 操作按钮组: 逐个浮现 */
 @keyframes wi-rise {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
 .wi-rise {
   animation: wi-rise 0.4s ease-out both;
 }
 
-/* 行情走马灯: 无缝横向滚动 */
 @keyframes wi-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 .wi-marquee {
   animation: wi-marquee 36s linear infinite;
@@ -204,22 +250,18 @@ input[type='range']:not(.wi-range)::-moz-range-thumb {
   animation-play-state: paused;
 }
 
-/* prefers-reduced-motion: 关闭走马灯/浮现/信号灯/骨架动画 */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .wi-marquee,
   .wi-pop,
   .wi-rise,
   .wi-live-dot,
-  .wi-loading {
-    animation: none;
-  }
-  /* Tailwind 内置 animate-pulse 同样要关: 清单缺它会漏网 */
+  .wi-loading,
   .animate-pulse {
     animation: none;
   }
 }
 
-/* ── 触屏体验: 交互元素禁用双击缩放(快速连点按钮不再触发页面放大) ── */
 button,
 a,
 label,
@@ -227,29 +269,29 @@ input[type='range'] {
   touch-action: manipulation;
 }
 
-/* ── 粗指针(手机/平板)滑杆: 命中区加高、游标加宽便于手指拖拽;
-      轨道视觉粗细不变(渐变背景 clip 在 content 区, padding 只是命中区) ── */
 @media (pointer: coarse) {
+  .wi-btn,
+  .wi-btn-primary,
+  .wi-btn-secondary,
+  .wi-btn-ghost,
+  .wi-btn-dark,
+  .wi-btn-on-dark { min-height: 44px; }
   input[type='range'].wi-range {
-    height: 26px;
-    padding-block: 6px;
-    background-clip: content-box;
+    height: 34px;
   }
   input[type='range'].wi-range::-webkit-slider-thumb {
-    width: 14px;
+    width: 22px;
     height: 22px;
+    margin-top: -8px;
   }
   input[type='range'].wi-range::-moz-range-thumb {
-    width: 14px;
-    height: 22px;
+    width: 16px;
+    height: 16px;
   }
 }
 
-/* ── 键盘可达性补丁: 滑杆 focus 框 ──
-   上面两条 input[type='range'] 规则的 outline:none(特异性 0,2,1)压过文件头部
-   统一 :focus-visible(0,1,0), 键盘聚焦滑杆时无任何指示 — 此处显式补回可见框 */
 input[type='range']:focus-visible,
 input[type='range'].wi-range:focus-visible {
-  outline: 1.5px solid rgba(17, 17, 20, 0.55);
-  outline-offset: 2px;
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
 }

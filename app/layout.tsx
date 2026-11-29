@@ -1,7 +1,14 @@
 import type { Metadata, Viewport } from 'next';
+import { Inter } from 'next/font/google';
 import HtmlLang from '@/components/HtmlLang';
 import { SITE_URL } from '@/lib/site';
 import './globals.css';
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -31,7 +38,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#fafafa',
+  themeColor: '#ffffff',
   width: 'device-width',
   initialScale: 1,
 };
@@ -39,7 +46,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="zh-CN" suppressHydrationWarning>
-      <body className="wi-blueprint min-h-dvh bg-[#fafafa] text-ink-950 antialiased">
+      <body className={`${inter.variable} wi-blueprint min-h-dvh bg-canvas font-sans font-light text-ink-950 antialiased`}>
         <HtmlLang />
         {children}
       </body>
