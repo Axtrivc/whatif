@@ -4,7 +4,97 @@
 灵感来自抖音爆款"假如 XXXX 年买入 100 万 XXX"系列，做成可交互、可分享的网页版。
 
 - 线上地址：<https://whatif.axtrivc.com>
-- 姊妹站：[ToolHub](https://toolhub.axtrivc.com)（首页有入口链接）
+- 姊妹站：[ToolHub](https://axtrivc.com)（首页有入口链接）
+
+## 🎬 网站实录 · 2026-12-27
+
+下面每一张图都是 **2026-12-27** 对线上站 <https://whatif.axtrivc.com> 的真实截图（Chromium，未经修图），图注链接到对应页面。站点没有 Cookie 弹窗，也没有深色主题，所以只截了浅色版。
+
+### ▶️ 选标的 → 开始穿越 → 4 倍速回放 → 结算卡
+
+<img src="docs/readme/demo-replay.gif" alt="动图：在首页选择英伟达、2015 年、10 万本金，点开始穿越，回放页切到 4 倍速，曲线逐日生长直到结算卡弹出 +43205%" width="100%">
+
+<sub>2026-12-27 · <a href="https://whatif.axtrivc.com/">whatif.axtrivc.com/</a> 选「英伟达 NVDA · 2015 · 10万」→ <a href="https://whatif.axtrivc.com/replay/?s=nvda&y=2015&a=100000">/replay/?s=nvda&amp;y=2015&amp;a=100000</a>（动图已加速约 1.6 倍）</sub>
+
+<img src="docs/readme/hero.png" alt="WhatIf 首页首屏：标题「假如当时买了…」、开始穿越按钮、标的覆盖 42 / 数据自 1970 / 数据截至 2026-10-24，右侧微软 1996 年回放预览卡与行情走马灯" width="100%">
+
+<sub>首页首屏 · 2026-12-27 · <a href="https://whatif.axtrivc.com/">whatif.axtrivc.com/</a> · 1440 px</sub>
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**🧾 结算卡** — 2015 年 10 万买英伟达：最终 4331 万，+43205%，年化 68.7%，最大回撤 66%
+
+<img src="docs/readme/settle.png" alt="回放结束后的结算卡：最终收益率 +43205%，按钮：生成分享海报、导出视频、复制战报链接、再测一次" width="100%">
+
+<sub>2026-12-27 · <a href="https://whatif.axtrivc.com/replay/?s=nvda&y=2015&a=100000">/replay/?s=nvda&amp;y=2015&amp;a=100000</a></sub>
+
+</td>
+<td width="50%" valign="top">
+
+**🖼️ 分享海报** — 结算卡「生成分享海报」导出的 1080×1350 PNG（原图缩小展示）
+
+<img src="docs/readme/poster.png" alt="分享海报：假如你在 2015 年买入 10 万英伟达，4331 万，+43205%，×433，年化 68.7%，附收益曲线与 whatif.axtrivc.com" width="100%">
+
+<sub>2026-12-27 · 同一回放页导出的 <code>whatif-nvda-2015.png</code></sub>
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**📈 定投模式（DCA）** — 2010 年起 10 万 + 每月 1000 买贵州茅台：+633.64%，总投入 29.9 万，同期一次性 370 万
+
+<img src="docs/readme/dca-compare.png" alt="定投回放结算卡：最终收益率 +633.64%，最终剩余资产 219 万，总投入 29.9 万，同期一次性 370 万，年化 16.6%（IRR）" width="100%">
+
+<sub>2026-12-27 · <a href="https://whatif.axtrivc.com/replay/?s=moutai&y=2010&a=100000&m=dca&monthly=1000&compare=1">/replay/?s=moutai&amp;y=2010&amp;m=dca&amp;monthly=1000&amp;compare=1</a></sub>
+
+</td>
+<td width="50%" valign="top">
+
+**① 选标的** — 42 个标的，按纳斯达克 / 纽交所 / 指数 / 港交所 / A 股 / 商品 / 加密货币分组
+
+<img src="docs/readme/picker.png" alt="首页「选标的」面板：纳斯达克、纽交所、指数、港交所、A 股、商品分组的标的按钮" width="100%">
+
+<sub>2026-12-27 · <a href="https://whatif.axtrivc.com/">whatif.axtrivc.com/</a> ·「① 选标的」</sub>
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**📄 标的落地页** — 构建期实算的各年份买入表 + 「定投 vs 一次性买入」对比表
+
+<img src="docs/readme/landing-nvda.png" alt="英伟达落地页：假如 1999 年买入英伟达，今天值多少钱？5.5 亿，各买入年份倍数与年化表，定投 vs 一次性买入表" width="100%">
+
+<sub>2026-12-27 · <a href="https://whatif.axtrivc.com/p/nvda/">/p/nvda/</a></sub>
+
+</td>
+<td width="50%" valign="top">
+
+**📱 手机（390 px）** — 首屏、选标的、回放结算卡
+
+<img src="docs/readme/mobile-390.png" alt="三张 390px 手机截图：首页首屏、选标的按钮网格、比特币 2015 年回放结算卡 +26340%" width="100%">
+
+<sub>2026-12-27 · <a href="https://whatif.axtrivc.com/">whatif.axtrivc.com/</a> · <a href="https://whatif.axtrivc.com/replay/?s=btc&y=2015&a=10000">/replay/?s=btc&amp;y=2015&amp;a=10000</a></sub>
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+**🇬🇧 English mirror** — `/en/` 前缀，美元口径
+
+<img src="docs/readme/en-home.png" alt="英文版首页：What if you had bought back then? Start Replay，Microsoft 1996 $9.49M" width="100%">
+
+<sub>2026-12-27 · <a href="https://whatif.axtrivc.com/en/">whatif.axtrivc.com/en/</a></sub>
+
+</td>
+</tr>
+</table>
+
+> 截图当天站上的数据口径：首页显示「数据截至 2026-10-24」，但各标的序列的最后日期并不一致（`/data/index.json`：16 个到 2026-10-23，12 个到 2026-08-13，10 个到 2026-08-26 等），所以上面英伟达的曲线停在 2026-08-13。
 
 ## 技术架构
 
